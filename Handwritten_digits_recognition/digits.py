@@ -1,0 +1,26 @@
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+
+# Load dataset - no CSV needed
+digits = load_digits()
+X, y = digits.data, digits.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = SVC(kernel='rbf')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f} %")
+
+# Show first 5 predictions
+fig, axes = plt.subplots(1, 5, figsize=(10, 3))
+for i, ax in enumerate(axes):
+    ax.imshow(X_test[i].reshape(8, 8), cmap='gray')
+    ax.set_title(f"Pred: {y_pred[i]}\nTrue: {y_test[i]}")
+    ax.axis('off')
+plt.savefig('predictions.png')
+print("Plot saved as predictions.png")
