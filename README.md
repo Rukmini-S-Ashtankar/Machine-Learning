@@ -21,6 +21,7 @@ Each topic will be added as I learn and practice it through Python programs, Jup
 
 - Linear Regression
 - Logistic Regression
+- Random forest 
 
 ## 🚀 Upcoming Topics
 
