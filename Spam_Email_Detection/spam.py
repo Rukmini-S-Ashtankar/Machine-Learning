@@ -42,3 +42,11 @@ y_pred = model.predict(X_test)
 print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f} %")
 print("\n", classification_report(y_test, y_pred, target_names=['Ham', 'Spam']))
 
+# Test your own message
+def predict_msg(msg):
+    vec = vectorizer.transform([msg])
+    pred = model.predict(vec)[0]
+    print(f"'{msg}' -> {'SPAM 🚨' if pred == 1 else 'HAM ✅'}")
+
+predict_msg("Win free iPhone now")
+predict_msg("Are we meeting today?")
