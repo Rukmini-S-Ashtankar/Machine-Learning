@@ -41,3 +41,12 @@ model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f} %")
 
+# Test your own review
+def predict_sentiment(text):
+    vec = vectorizer.transform([text])
+    pred = model.predict(vec)[0]
+    print(f"'{text}' -> {'POSITIVE 😊' if pred == 1 else 'NEGATIVE 😡'}")
+
+predict_sentiment("I love this product")
+predict_sentiment("This is terrible and boring")
+predict_sentiment("Amazing movie, loved it")
