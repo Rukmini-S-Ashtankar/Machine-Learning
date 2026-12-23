@@ -71,6 +71,15 @@ disp = ConfusionMatrixDisplay(
     display_labels=iris.target_names
 )
 
+
+# 8. Predict a new flower
+new_flower = np.array([[5.1, 3.5, 1.4, 0.2]])
+
+prediction = knn_model.predict(new_flower)
+
+print("\nNew Flower Prediction:")
+print("Predicted Species:", iris.target_names[prediction[0]])
+
 disp.plot(cmap="Blues")
 plt.title("KNN - Confusion Matrix")
 plt.tight_layout()
