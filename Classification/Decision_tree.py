@@ -43,3 +43,44 @@ model.fit(X_train, y_train)
 # 5. Make predictions
 y_pred = model.predict(X_test)
 
+# 6. Evaluate model performance
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Decision Tree Classification Results")
+print("-" * 40)
+print(f"Accuracy: {accuracy * 100:.2f}%")
+
+print("\nClassification Report:")
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=wine.target_names
+))
+
+# 7. Display confusion matrix
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred,
+    display_labels=wine.target_names,
+    cmap="Blues"
+)
+
+plt.title("Decision Tree - Confusion Matrix")
+plt.tight_layout()
+plt.show()
+
+# 8. Visualize the Decision Tree
+plt.figure(figsize=(18, 10))
+
+plot_tree(
+    model,
+    feature_names=wine.feature_names,
+    class_names=wine.target_names,
+    filled=True,
+    rounded=True,
+    fontsize=8
+)
+
+plt.title("Decision Tree Visualization")
+plt.show()
+
