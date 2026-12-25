@@ -84,3 +84,14 @@ plot_tree(
 plt.title("Decision Tree Visualization")
 plt.show()
 
+# 9. Display feature importance
+importances = model.feature_importances_
+
+print("\nTop 5 Important Features:")
+
+for index in importances.argsort()[::-1][:5]:
+    print(
+        f"{wine.feature_names[index]}: "
+        f"{importances[index]:.4f}"
+    )
+
